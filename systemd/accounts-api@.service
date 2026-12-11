@@ -1,0 +1,15 @@
+[Unit]
+Description=accounts-api instance %i (port 809%i, HikariCP -> PostgreSQL)
+After=network.target postgresql.service
+
+[Service]
+User=accounts
+Group=accounts
+ExecStart=/usr/bin/java -Xmx256m -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss.SSS -cp "/opt/accounts-api/classes:/opt/accounts-api/lib/*" com.accounts.AccountsApi %i /etc/accounts-api/app.properties
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+SyslogIdentifier=accounts-api-%i
+
+[Install]
+WantedBy=multi-user.target
